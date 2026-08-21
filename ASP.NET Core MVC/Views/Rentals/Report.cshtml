@@ -1,0 +1,62 @@
+﻿@model IEnumerable<ASP.NET_Core_MVC.Models.ReportViewModel>
+
+@{
+    ViewData["Title"] = "Report";
+}
+
+<h2>Báo cáo danh sách sách đã thuê</h2>
+
+<!-- Form lọc theo ngày -->
+<form asp-action="Report" method="get" class="mb-4">
+    <div class="row">
+        <div class="col-md-3">
+            <label>Start date:</label>
+            <input type="date" name="startDate" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <label>End date:</label>
+            <input type="date" name="endDate" class="form-control" />
+        </div>
+        <div class="col-md-3 align-self-end">
+            <button type="submit" class="btn btn-primary">Lọc báo cáo</button>
+        </div>
+    </div>
+</form>
+
+<!-- Bảng hiển thị kết quả -->
+<table class="table table-bordered table-striped">
+    <thead class="thead-dark">
+        <tr>
+            <th>No</th>
+            <th>Book name</th>
+            <th>Rental date</th>
+            <th>Return date</th>
+            <th>Customer name</th>
+            <th>Quantity</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            int no = 1;
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@no</td>
+                    <td>@item.BookName</td>
+                    <td>@item.RentalDate.ToString("MM/dd/yyyy")</td>
+                    <td>@item.ReturnDate.ToString("MM/dd/yyyy")</td>
+                    <td>@item.CustomerName</td>
+                    <td>@item.Quantity</td>
+                </tr>
+                no++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center">Không có dữ liệu trong khoảng thời gian này.</td>
+            </tr>
+        }
+    </tbody>
+</table>
